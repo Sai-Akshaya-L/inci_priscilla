@@ -1,0 +1,30 @@
+# src/main/resources/application.yml
+server:
+  port: 8096 # Port for incident_management service
+
+spring:
+  application:
+    name: incident_management
+  datasource:
+    url: jdbc:postgresql://localhost:5432/incidentsDB
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update # Use 'create-drop' initially if you need to wipe/recreate schema for enum changes or new FK
+    show-sql: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/ # Eureka Server URL
+
+# --- ADD THESE MISSING PROPERTIES ---
+# URLs for other microservices that incident_management interacts with
+admin:
+  service:
+    url: http://localhost:8097 # Replace with the actual port your admin_management service will run on
+engineer:
+  service:
+    url: http://localhost:8098 # Replace with the actual port your engineer_management service will run on
